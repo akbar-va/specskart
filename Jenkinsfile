@@ -4,21 +4,12 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                echo 'Getting source code from GitHub'
-                checkout scm
-            }
-        }
-
-        
         stage('Check Flutter') {
             steps {
                 bat 'git config --global --add safe.directory C:/src/flutter'
                 bat 'flutter --version'
             }
         }
-
 
         stage('Install Dependencies') {
             steps {
@@ -43,12 +34,13 @@ pipeline {
                 bat 'flutter build web --release'
             }
         }
+    }
 
     post {
         success {
             echo 'Flutter CI Pipeline completed successfully!'
             archiveArtifacts artifacts: 'build/web/**',
-                 fingerprint: true
+                             fingerprint: true
         }
 
         failure {
