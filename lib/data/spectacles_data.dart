@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+import '../models/spectacle.dart';
+
+const List<LensPackage> defaultLensPackages = [
+  LensPackage(
+    id: 'frame_only',
+    title: 'Frame Only',
+    subtitle: 'Demo lenses included',
+    extraPrice: 0,
+  ),
+  LensPackage(
+    id: 'blue_cut',
+    title: 'Zero Power Blue-Cut',
+    subtitle: 'Anti-glare + digital screen protection',
+    extraPrice: 500,
+  ),
+  LensPackage(
+    id: 'single_vision',
+    title: 'Single Vision Power',
+    subtitle: '1.60 thin index + UV400 + scratch resistant',
+    extraPrice: 900,
+  ),
+];
+
+const List<Spectacle> spectaclesCatalog = [
+  Spectacle(
+    id: 'lk-101',
+    name: 'Air Classic Rectangle',
+    brand: 'Vincent Chase',
+    category: SpectacleCategory.eyeglasses,
+    frameShape: FrameShape.rectangle,
+    price: 1500,
+    originalPrice: 2500,
+    rating: 4.7,
+    reviewCount: 412,
+    frameWidth: '138 mm (Medium)',
+    material: 'TR90 Flexible',
+    weight: '14 g',
+    description:
+        'Featherlight everyday eyeglasses crafted from durable TR90 polymer. Designed for all-day comfort with soft nose pads and spring hinges.',
+    features: ['Featherlight 14g', 'Flexible Hinges', 'Anti-Slip Nose Pads'],
+    isBestseller: true,
+    colorOptions: [
+      FrameColorOption(
+        name: 'Matte Black',
+        frameColor: Color(0xFF1F242D),
+        lensTint: Color(0x2290CAF9),
+      ),
+      FrameColorOption(
+        name: 'Navy Blue',
+        frameColor: Color(0xFF1E3A5F),
+        lensTint: Color(0x2290CAF9),
+      ),
+      FrameColorOption(
+        name: 'Tortoise Brown',
+        frameColor: Color(0xFF6B4226),
+        lensTint: Color(0x22FFE0B2),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-102',
+    name: 'Rich Acetate Round',
+    brand: 'John Jacobs',
+    category: SpectacleCategory.eyeglasses,
+    frameShape: FrameShape.round,
+    price: 3200,
+    originalPrice: 4500,
+    rating: 4.8,
+    reviewCount: 289,
+    frameWidth: '134 mm (Medium)',
+    material: 'Italian Acetate',
+    weight: '22 g',
+    description:
+        'Hand-finished Italian acetate round frames offering a timeless intellectual look with reinforced metal core temples.',
+    features: ['Italian Acetate', 'Metal Core Temples', '1-Year Warranty'],
+    isBestseller: true,
+    colorOptions: [
+      FrameColorOption(
+        name: 'Amber Tortoise',
+        frameColor: Color(0xFF7A4928),
+        lensTint: Color(0x22FFE082),
+      ),
+      FrameColorOption(
+        name: 'Crystal Grey',
+        frameColor: Color(0xFF607D8B),
+        lensTint: Color(0x22B0BEC5),
+      ),
+      FrameColorOption(
+        name: 'Jet Black',
+        frameColor: Color(0xFF141619),
+        lensTint: Color(0x2290CAF9),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-103',
+    name: 'Polarized Sky Aviator',
+    brand: 'Vincent Chase',
+    category: SpectacleCategory.sunglasses,
+    frameShape: FrameShape.aviator,
+    price: 1999,
+    originalPrice: 3500,
+    rating: 4.6,
+    reviewCount: 530,
+    frameWidth: '142 mm (Wide)',
+    material: 'Stainless Steel',
+    weight: '19 g',
+    description:
+        'Classic double-bridge aviators with polarized UV400 lenses that cut harsh road and water glare while keeping colors crisp.',
+    features: ['Polarized Lenses', 'UV400 Protection', 'Corrosion Resistant'],
+    isBestseller: true,
+    colorOptions: [
+      FrameColorOption(
+        name: 'Gold / G15 Green',
+        frameColor: Color(0xFFB8860B),
+        lensTint: Color(0xAA2E4D3B),
+      ),
+      FrameColorOption(
+        name: 'Gunmetal / Smoke',
+        frameColor: Color(0xFF455A64),
+        lensTint: Color(0xAA263238),
+      ),
+      FrameColorOption(
+        name: 'Silver / Ocean Blue',
+        frameColor: Color(0xFF78909C),
+        lensTint: Color(0xAA1565C0),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-104',
+    name: 'Blu Zero-Power Hustlr',
+    brand: 'Lenskart Blu',
+    category: SpectacleCategory.blueLight,
+    frameShape: FrameShape.wayfarer,
+    price: 1299,
+    originalPrice: 2000,
+    rating: 4.5,
+    reviewCount: 640,
+    frameWidth: '140 mm (Medium)',
+    material: 'TR90 + Ultem',
+    weight: '16 g',
+    description:
+        'Engineered for long screen hours. Blocks harmful blue-violet light, reduces digital eye strain, and features smudge-resistant coating.',
+    features: ['Blue-Cut Filter', 'Anti-Reflective', 'Smudge Resistant'],
+    colorOptions: [
+      FrameColorOption(
+        name: 'Midnight Teal',
+        frameColor: Color(0xFF004D40),
+        lensTint: Color(0x2A64FFDA),
+      ),
+      FrameColorOption(
+        name: 'Matte Charcoal',
+        frameColor: Color(0xFF263238),
+        lensTint: Color(0x2A80D8FF),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-105',
+    name: 'Glam Cat-Eye Frames',
+    brand: 'John Jacobs',
+    category: SpectacleCategory.eyeglasses,
+    frameShape: FrameShape.catEye,
+    price: 2799,
+    originalPrice: 3999,
+    rating: 4.9,
+    reviewCount: 198,
+    frameWidth: '135 mm (Medium)',
+    material: 'Acetate & Titanium',
+    weight: '18 g',
+    description:
+        'Sculpted cat-eye silhouette that lifts facial contours. Pairs sleek titanium temples with rich glossy acetate rims.',
+    features: ['Titanium Temples', 'Hypoallergenic', 'Lightweight Fit'],
+    colorOptions: [
+      FrameColorOption(
+        name: 'Burgundy Wine',
+        frameColor: Color(0xFF6A1B3D),
+        lensTint: Color(0x22F8BBD0),
+      ),
+      FrameColorOption(
+        name: 'Rose Gold',
+        frameColor: Color(0xFFB76E79),
+        lensTint: Color(0x22FFCDD2),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-106',
+    name: 'Hooper Flex Junior',
+    brand: 'Hooper Kids',
+    category: SpectacleCategory.kids,
+    frameShape: FrameShape.round,
+    price: 999,
+    originalPrice: 1600,
+    rating: 4.8,
+    reviewCount: 154,
+    frameWidth: '122 mm (Kids 6-11 yrs)',
+    material: 'Bendable TPEE',
+    weight: '11 g',
+    description:
+        'Super-flexible, kid-proof spectacles that bend without breaking. Includes impact-resistant polycarbonate lenses for active play.',
+    features: ['180° Bendable', 'Impact Resistant', 'Ultra-Light 11g'],
+    colorOptions: [
+      FrameColorOption(
+        name: 'Cobalt Blue',
+        frameColor: Color(0xFF1565C0),
+        lensTint: Color(0x2290CAF9),
+      ),
+      FrameColorOption(
+        name: 'Berry Pink',
+        frameColor: Color(0xFFC2185B),
+        lensTint: Color(0x22F48FB1),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-107',
+    name: 'Matte Wayfarer Sun',
+    brand: 'Vincent Chase',
+    category: SpectacleCategory.sunglasses,
+    frameShape: FrameShape.wayfarer,
+    price: 1699,
+    originalPrice: 2800,
+    rating: 4.6,
+    reviewCount: 325,
+    frameWidth: '141 mm (Wide)',
+    material: 'Polycarbonate',
+    weight: '21 g',
+    description:
+        'Bold street-style wayfarer sunglasses with 100% UVA/UVB protection and hydrophobic lens coating for clear outdoor vision.',
+    features: ['UV400 Polarized', 'Hydrophobic Coat', 'Scratch Guard'],
+    colorOptions: [
+      FrameColorOption(
+        name: 'Obsidian / Amber',
+        frameColor: Color(0xFF1B1B1B),
+        lensTint: Color(0xAA4E342E),
+      ),
+      FrameColorOption(
+        name: 'Olive / Green',
+        frameColor: Color(0xFF33691E),
+        lensTint: Color(0xAA1B5E20),
+      ),
+    ],
+  ),
+  Spectacle(
+    id: 'lk-108',
+    name: 'Pro Gamer Blue Shield',
+    brand: 'Lenskart Blu',
+    category: SpectacleCategory.blueLight,
+    frameShape: FrameShape.rectangle,
+    price: 1499,
+    originalPrice: 2299,
+    rating: 4.7,
+    reviewCount: 276,
+    frameWidth: '139 mm (Medium)',
+    material: 'Ultem',
+    weight: '15 g',
+    description:
+        'Wrap-friendly rectangular computer glasses designed to sit comfortably under gaming headsets while filtering 95% high-energy blue light.',
+    features: ['Headset-Friendly', '95% Blue Filter', 'Anti-Fatigue'],
+    colorOptions: [
+      FrameColorOption(
+        name: 'Graphite Red',
+        frameColor: Color(0xFF37474F),
+        lensTint: Color(0x2E80CBC4),
+      ),
+      FrameColorOption(
+        name: 'Stealth Black',
+        frameColor: Color(0xFF111418),
+        lensTint: Color(0x2E82B1FF),
+      ),
+    ],
+  ),
+];
