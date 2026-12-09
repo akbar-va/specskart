@@ -38,18 +38,17 @@ pipeline {
             }
         }
 
-        stage('Build APK') {
+        stage('Build Web') {
             steps {
-                bat 'flutter build apk --release'
+                bat 'flutter build web --release'
             }
         }
-    }
 
     post {
         success {
             echo 'Flutter CI Pipeline completed successfully!'
-            archiveArtifacts artifacts: 'build/app/outputs/flutter-apk/app-release.apk',
-                             fingerprint: true
+            archiveArtifacts artifacts: 'build/web/**',
+                 fingerprint: true
         }
 
         failure {
