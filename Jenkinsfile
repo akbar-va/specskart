@@ -11,11 +11,14 @@ pipeline {
             }
         }
 
+        
         stage('Check Flutter') {
             steps {
+                bat 'git config --global --add safe.directory C:/src/flutter'
                 bat 'flutter --version'
             }
         }
+
 
         stage('Install Dependencies') {
             steps {
